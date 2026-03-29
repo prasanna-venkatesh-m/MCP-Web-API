@@ -19,14 +19,35 @@ builder.Services.AddTransient<IEnumerable<AITool>>(sp =>
 {
     var controller = sp.GetRequiredService<BookingController>();
 
+    var toolList = new List<AITool>();
     // This is the correct, explicit way to create the tool
-    var bookTool = AIFunctionFactory.Create(
+    toolList.Add(AIFunctionFactory.Create(
         method: controller.BookTicket,
         name: "BookComedyShowTicket",
         description: "Books a comedy show ticket for a specific name and date."
-    );
+    ));
+    toolList.Add(AIFunctionFactory.Create(
+        method: controller.GetAllTickets,
+        name: "GetAllBookedTickets",
+        description: "Retrieves ALL booked comedy show tickets."
+    ));
+    toolList.Add(AIFunctionFactory.Create(
+        method: controller.GetTicketById,
+        name: "GetComedyShowTicketById",
+        description: "Fetches a SINGLE comedy show ticket using the Ticket ID."
+    ));
+    toolList.Add(AIFunctionFactory.Create(
+        method: controller.UpdateTicket,
+        name: "UpdateComedyShowTicket",
+        description: "Updates an EXISTING comedy show ticket details like name and booking date."
+    ));
+    toolList.Add(AIFunctionFactory.Create(
+        method: controller.DeleteTicket,
+        name: "CancelComedyShowTicket",
+        description: "CANCELS a booked comedy show ticket permanently. This action cannot be undone."
+    ));
 
-    return new List<AITool> { bookTool };
+    return toolList;
 });
 
 builder.Services.AddMcpServer(options =>
